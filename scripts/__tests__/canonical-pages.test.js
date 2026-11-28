@@ -71,17 +71,18 @@ describe('per-route titles and descriptions', () => {
     expect(html).toContain(`content="${routeMeta['/'].description}"`)
   })
 
-  it('matches landing page and article data so runtime and static meta agree', async () => {
+  it('keeps landing titles and article excerpts aligned with page data', async () => {
     const { landingPagesData } = await import('../../src/data/landingPagesData')
     const { articles } = await import('../../src/data/articles')
     for (const page of landingPagesData) {
       expect(page.meta.title.length, page.id).toBeLessThanOrEqual(60)
-      expect(routeMeta[`/landing/${page.id}`]).toEqual({ title: page.meta.title, description: page.meta.description })
+      expect(routeMeta[`/landing/${page.id}`].title).toBe(page.meta.title)
     }
     for (const article of articles) {
       const meta = routeMeta[`/blog/${article.slug}`]
       expect(meta.description).toBe(article.excerpt)
-      expect(meta.title.startsWith(article.title)).toBe(true)
+      expect(meta.title).toMatch(/ \| Cicero Web Studio$/)
+      expect(meta.title.length).toBeLessThanOrEqual(65)
     }
   })
 

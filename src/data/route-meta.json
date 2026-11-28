@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "Chicago Web Design That Drives Customers | Cicero Web Studio",
-    "description": "I'm Tulio — ex-logistics pro turned web dev — building modern, fast sites for small businesses in Humboldt Park, Portage Park & greater Chicago. No fluff, just results: more bookings, calls, and sales."
+    "description": "I’m Tulio. I build fast, carefully made websites for small businesses in Portage Park, Humboldt Park and across Chicago, so you get more calls and bookings."
   },
   "/about": {
     "title": "About Cicero Web Studio | Chicago Web Design",
@@ -28,36 +28,36 @@
     "description": "How Cicero Web Studio collects, uses, and protects the information you share through this website."
   },
   "/blog/website-design-services-chicago-small-business": {
-    "title": "What Website Design Services Does a Chicago Small Business Actually Need? | Cicero Web Studio",
+    "title": "What Web Design Do Chicago Businesses Need? | Cicero Web Studio",
     "description": "A practical way to decide what belongs in a small-business website before paying for extra features or starting a redesign."
   },
   "/blog/custom-website-vs-template-small-business": {
-    "title": "Custom Website vs. Template: What Is the Right Fit for a Small Business? | Cicero Web Studio",
+    "title": "Custom vs. Template Websites | Cicero Web Studio",
     "description": "A template can be a good starting point. A custom website can be useful when the business needs a clearer structure, content, or customer path."
   },
   "/blog/small-business-website-checklist-chicago": {
-    "title": "A Small-Business Website Checklist for Chicago Owners | Cicero Web Studio",
+    "title": "Chicago Small Business Website Checklist | Cicero Web Studio",
     "description": "Use this checklist to organize the information, customer paths, and decisions that make a business website easier to build and easier to use."
   },
   "/blog/choose-website-designer-chicago": {
-    "title": "How to Choose a Website Designer for Your Chicago Business | Cicero Web Studio",
+    "title": "Choosing a Chicago Web Designer | Cicero Web Studio",
     "description": "A better website project starts with clear questions about scope, ownership, content, communication, and what happens after launch."
   },
   "/blog/website-refresh-vs-redesign-small-business": {
-    "title": "Website Refresh vs. Redesign: Which Does Your Small Business Need? | Cicero Web Studio",
+    "title": "Website Refresh vs. Redesign | Cicero Web Studio",
     "description": "Not every older website needs to be rebuilt. Learn how to separate a focused update from a larger redesign project."
   },
   "/landing/cicero-web-design": {
     "title": "Web Design in Cicero, IL | Cicero Web Studio",
-    "description": "Cicero web design services for small businesses. Affordable web design Cicero with fast, mobile-friendly websites. Cicero small business websites that attract local customers. Get a free quote today."
+    "description": "Get a fast, mobile-friendly website for your small business in Cicero, IL. Reach more local customers and request a free web design quote."
   },
   "/landing/chicago-digital-marketing": {
     "title": "Digital Marketing in Chicago, IL | Cicero Web Studio",
-    "description": "Digital marketing Chicago services including local SEO services Chicago and Google Business Profile optimization. Expert SEO, PPC, and social media marketing that drives traffic and increases brand awareness."
+    "description": "Reach more Chicago customers with local SEO, Google Business Profile optimization, PPC, and social media marketing for your business."
   },
   "/landing/berwyn-ecommerce": {
     "title": "E-commerce in Berwyn, IL | Cicero Web Studio",
-    "description": "Berwyn ecommerce website development services. Professional ecommerce website development for businesses in Berwyn. Online stores that drive sales and grow your business."
+    "description": "Launch an online store with e-commerce web development for businesses in Berwyn, IL. Make it easy for customers to shop and buy online."
   },
   "/landing/oak-park-seo": {
     "title": "Local SEO in Oak Park, IL | Cicero Web Studio",
@@ -65,10 +65,10 @@
   },
   "/landing/elmwood-park-maintenance": {
     "title": "Site Maintenance in Elmwood Park, IL | Cicero Web Studio",
-    "description": "Elmwood Park website maintenance services for businesses. Professional website maintenance services including security updates, performance optimization, and ongoing support. Keep your site secure, fast, and up-to-date."
+    "description": "Keep your Elmwood Park business website secure and fast with security updates, performance improvements, and ongoing maintenance support."
   },
   "/landing/website-refresh-redesign": {
     "title": "Website Redesign in Chicago, IL | Cicero Web Studio",
-    "description": "Website refresh services for Chicago businesses. Professional website redesign Chicago services that are modern, mobile-friendly, and improve performance, SEO, and customer experience."
+    "description": "Refresh or redesign your Chicago business website to improve mobile usability, performance, and SEO and make it easier for customers to take action."
   }
 }
