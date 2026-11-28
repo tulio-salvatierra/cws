@@ -15,8 +15,9 @@ export const NEGOCIO_LISTO = {
   es: {
     lang: 'es',
     seo: {
-      title: 'Negocio Listo: página web y perfil de Google desde $150/mes | Cicero Web Studio',
-      description: 'Sitio web bilingüe, perfil de Google optimizado y más llamadas para contratistas y negocios en Cicero, Berwyn y Chicago. Planes mensuales desde $150. Revisión gratis de tu perfil de Google.',
+      title: 'Negocio Listo: Web y Google | Cicero Web Studio',
+      description: 'Sitio web bilingüe y perfil de Google para negocios en Cicero, Berwyn y Chicago. Desde $150 al mes. Pide una revisión gratis de tu perfil.',
+      serviceDescription: 'Sitio web bilingüe, perfil de Google optimizado y más llamadas para contratistas y negocios en Cicero, Berwyn y Chicago. Planes mensuales desde $150. Revisión gratis de tu perfil de Google.',
       ogImageAlt: 'Negocio Listo de Cicero Web Studio',
     },
     nav: { cta: 'Revisión gratis', langSwitch: 'English', langSwitchLabel: 'Ver esta página en inglés' },
@@ -137,8 +138,9 @@ export const NEGOCIO_LISTO = {
   en: {
     lang: 'en',
     seo: {
-      title: 'Negocio Listo: website and Google profile from $150/mo | Cicero Web Studio',
-      description: 'Bilingual website, optimized Google Business Profile and more calls for contractors and local businesses in Cicero, Berwyn and Chicago. Monthly plans from $150. Free Google profile check.',
+      title: 'Negocio Listo: Website & Google | Cicero Web Studio',
+      description: 'Get a bilingual website and optimized Google Business Profile in Cicero, Berwyn, or Chicago. From $150/mo. Request a free profile check.',
+      serviceDescription: 'Bilingual website, optimized Google Business Profile and more calls for contractors and local businesses in Cicero, Berwyn and Chicago. Monthly plans from $150. Free Google profile check.',
       ogImageAlt: 'Negocio Listo by Cicero Web Studio',
     },
     nav: { cta: 'Free check', langSwitch: 'Español', langSwitchLabel: 'Ver esta página en español' },
@@ -290,7 +292,7 @@ export function negocioListoJsonLd(lang) {
         '@id': `${url}#service`,
         name: 'Negocio Listo',
         serviceType: lang === 'es' ? 'Página web y perfil de Google para negocios locales' : 'Website and Google Business Profile for local businesses',
-        description: copy.seo.description,
+        description: copy.seo.serviceDescription,
         provider: org,
         areaServed: ['Cicero, IL', 'Berwyn, IL', 'Chicago, IL'],
         inLanguage: lang,

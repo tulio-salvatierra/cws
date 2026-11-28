@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import Layout from '../components/Layout/Layout';
+import routeMeta from '../data/route-meta.json';
 import { landingPagesData } from '../data/landingPagesData';
 import { buildServiceJsonLd } from '../lib/jsonld';
 import { useLandingPageSEO } from './useLandingPageSEO';
@@ -61,6 +62,9 @@ describe('landing service structured data', () => {
     expect(document.querySelectorAll(organizationSelector)).toHaveLength(1);
     expect(document.querySelector(organizationSelector)).toBe(organization);
     expect(document.querySelectorAll(serviceSelector)).toHaveLength(1);
+    const meta = routeMeta[landingPath as keyof typeof routeMeta];
+    expect(document.title).toBe(meta.title);
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(meta.description);
 
     fireEvent.click(screen.getByRole('link', { name: 'Home' }));
     expect(document.querySelectorAll(organizationSelector)).toHaveLength(1);
