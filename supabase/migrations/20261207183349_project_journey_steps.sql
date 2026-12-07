@@ -1,5 +1,3 @@
--- PENDING: not applied to production yet. Apply with the Supabase connector, then move
--- this file to supabase/migrations/<remote version>_project_journey_steps.sql (exact version).
 -- Client journey checklist: one row per touched step of the fixed CWS delivery
 -- process (definitions live in shared/client-journey.js). Untouched steps are
 -- "open" by absence, so existing projects need no backfill.
