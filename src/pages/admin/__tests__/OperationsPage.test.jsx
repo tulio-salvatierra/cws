@@ -49,3 +49,32 @@ describe('OperationsPage', () => {
     expect(globalThis.fetch.mock.calls[1][1]).toMatchObject({ method: 'POST', body: JSON.stringify({ action: 'update_project_requirement', requirement_id: '22222222-2222-4222-8222-222222222222', status: 'needed', timing: 'needed_now', responsible_party: 'client', notes: 'Awaiting logo.' }) })
   })
 })
+
+describe('OperationsPage client journey', () => {
+  const projectId = '11111111-1111-4111-8111-111111111111'
+  beforeEach(() => {
+    getSession.mockResolvedValue({ data: { session: { access_token: 'access-token' } } })
+  })
+
+  it('shows journey progress and saves a step only through an owner POST', async () => {
+    const { buildJourney } = await import('../../../../shared/client-journey.js')
+    const withJourney = { ok: true, operations: { ...state.operations, journey_available: true, journeys: { [projectId]: buildJourney([{ step_key: 'proposal_sent', status: 'done' }]) } } }
+    globalThis.fetch = vi.fn()
+      .mockResolvedValueOnce(response(withJourney))
+      .mockResolvedValueOnce(response({ ok: true, step: { step_key: 'agreement_signed', status: 'done' } }))
+      .mockResolvedValueOnce(response(withJourney))
+    render(<MemoryRouter><OperationsPage projectId={projectId} /></MemoryRouter>)
+    expect(await screen.findByRole('heading', { name: 'Client journey' })).toBeInTheDocument()
+    expect(screen.getByText(/Next: Agreement signed/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('checkbox', { name: /Agreement signed/ }))
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(3))
+    expect(globalThis.fetch.mock.calls[1][1]).toMatchObject({ method: 'POST', body: JSON.stringify({ action: 'update_journey_step', project_id: projectId, step_key: 'agreement_signed', status: 'done' }) })
+  })
+
+  it('says the journey is unavailable without breaking the project page', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(response({ ok: true, operations: { ...state.operations, journey_available: false, journeys: {} } }))
+    render(<MemoryRouter><OperationsPage projectId={projectId} /></MemoryRouter>)
+    expect(await screen.findByText(/journey checklist is unavailable/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What we need from the client' })).toBeInTheDocument()
+  })
+})

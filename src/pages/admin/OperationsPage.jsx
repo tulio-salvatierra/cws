@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import ProjectTime from './ProjectTime'
+import ClientJourney from './ClientJourney'
 import { dollarsToCents } from '../../lib/money'
 
 const PROJECT_TYPES = [
@@ -85,7 +86,7 @@ export default function OperationsPage({ projectId = null }) {
 
   const project = useMemo(() => projectId ? operations?.projects?.[0] || null : null, [operations, projectId])
 
-  if (projectId) return <ProjectDetail timeEntries={operations?.time_entries || []} agreements={operations?.agreements || []} canRecordTime={operations?.can_record_time || false} onReload={load} project={project} financialSummary={operations?.financial_summaries?.find((item) => item.operations_project_id === projectId) || null} costs={(operations?.project_costs || []).filter((item) => item.operations_project_id === projectId)} loading={!operations} error={error} busy={busy} onAction={ownerAction} />
+  if (projectId) return <ProjectDetail journey={project ? operations?.journeys?.[project.id] || null : null} journeyAvailable={operations?.journey_available !== false} timeEntries={operations?.time_entries || []} agreements={operations?.agreements || []} canRecordTime={operations?.can_record_time || false} onReload={load} project={project} financialSummary={operations?.financial_summaries?.find((item) => item.operations_project_id === projectId) || null} costs={(operations?.project_costs || []).filter((item) => item.operations_project_id === projectId)} loading={!operations} error={error} busy={busy} onAction={ownerAction} />
 
   return <main className="min-h-screen bg-slate-950 px-5 py-8 text-white md:px-10 md:py-12"><div className="mx-auto max-w-6xl">
     <p className="text-xs font-semibold uppercase tracking-[0.22em] text-orange-200">Operations V1</p>
@@ -105,20 +106,21 @@ export default function OperationsPage({ projectId = null }) {
     </section>
 
     <section className="mt-10"><div className="flex items-end justify-between gap-4"><div><h2 className="text-2xl font-semibold">Active projects</h2><p className="mt-1 text-sm text-slate-400">Derived from durable Operations readiness state.</p></div>{operations && <p className="text-sm text-slate-400">{operations.projects.length} project{operations.projects.length === 1 ? '' : 's'}</p>}</div>
-      <div className="mt-5 grid gap-4 lg:grid-cols-2">{operations?.projects?.length ? operations.projects.map((item) => <ProjectCard key={item.id} project={item} />) : <p className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-slate-400">No Operations projects yet.</p>}</div>
+      <div className="mt-5 grid gap-4 lg:grid-cols-2">{operations?.projects?.length ? operations.projects.map((item) => <ProjectCard key={item.id} project={item} journey={operations.journeys?.[item.id] || null} />) : <p className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-slate-400">No Operations projects yet.</p>}</div>
     </section>
   </div></main>
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, journey }) {
   return <article className="rounded-3xl border border-white/10 bg-white/[0.04] p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">{project.client?.name || 'Client unavailable'}</p><h2 className="mt-2 text-xl font-semibold">{project.name}</h2><p className="mt-1 text-sm text-slate-400">{projectTypeLabel(project.project_type)} · {stateLabel(project.delivery_state)}</p></div><Readiness readiness={project.readiness} /></div>
     <p className="mt-4 text-sm text-slate-200">{project.human_reason}</p>
+    {journey && <p className="mt-2 text-sm text-orange-100">Journey {journey.percent}% · {journey.stages.find((stage) => stage.key === journey.current_stage)?.label || 'All stages done'}</p>}
     <p className="mt-2 text-sm text-slate-400">{project.blocker_count} needed-now blocker{project.blocker_count === 1 ? '' : 's'}</p>
     <Link className="mt-5 inline-flex rounded-full border border-orange-300/50 px-4 py-2 text-sm font-semibold text-orange-100" to={`/admin/operations/${project.id}`}>Open project</Link>
   </article>
 }
 
-function ProjectDetail({ timeEntries,agreements,canRecordTime,onReload,project, financialSummary, costs, loading, error, busy, onAction }) {
+function ProjectDetail({ journey, journeyAvailable, timeEntries,agreements,canRecordTime,onReload,project, financialSummary, costs, loading, error, busy, onAction }) {
   if (loading) return <main className="min-h-screen bg-slate-950 p-8 text-white">Loading Operations project…</main>
   if (!project) return <main className="min-h-screen bg-slate-950 p-8 text-white"><Link to="/admin/operations" className="text-orange-200">← Operations</Link><p role="alert" className="mt-8 text-rose-200">{error || 'Operations project not found.'}</p></main>
   return <main className="min-h-screen bg-slate-950 px-5 py-8 text-white md:px-10 md:py-12"><div className="mx-auto max-w-6xl"><Link to="/admin/operations" className="text-sm font-semibold text-orange-200">← Operations</Link>
@@ -126,9 +128,10 @@ function ProjectDetail({ timeEntries,agreements,canRecordTime,onReload,project, 
     <div className="mt-8 flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-200">{project.client?.name || 'Client unavailable'}</p><h1 className="mt-3 text-4xl font-semibold">{project.name}</h1><p className="mt-2 text-slate-400">{projectTypeLabel(project.project_type)}</p></div><Readiness readiness={project.readiness} /></div>
     <Link className="mt-4 inline-block rounded-xl border border-white/20 px-4 py-2 text-sm" to={`/admin/accounting?client=${encodeURIComponent(project.client_id || project.client?.id || '')}#client-agreements`}>Assign product / view client agreement</Link>
     <section className="mt-8 rounded-3xl border border-white/10 bg-white/[0.04] p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-semibold">Delivery state</h2><p className="mt-1 text-sm text-slate-300">{stateLabel(project.delivery_state)} · {project.human_reason}</p></div><ProjectStatus project={project} busy={busy} onAction={onAction} /></div></section>
+    <ClientJourney key={project.id} project={project} journey={journey} available={journeyAvailable} busy={busy} onAction={onAction} />
     <ProjectTime project={project} entries={timeEntries} agreements={agreements} canManage={canRecordTime} onReload={onReload} onAction={onAction} busy={busy} />
     <ProjectMoney project={project} summary={financialSummary} costs={costs} busy={busy} onAction={onAction} />
-    <section className="mt-8"><h2 className="text-2xl font-semibold">Readiness checklist</h2><p className="mt-1 text-sm text-slate-400">Mark the fixed intake requirements that matter for this project. CWS/client ownership is used only to derive the waiting state.</p><div className="mt-5 space-y-4">{project.requirements.map((requirement) => <RequirementRow key={requirement.id} requirement={requirement} busy={busy} onAction={onAction} />)}</div></section>
+    <section className="mt-8"><h2 className="text-2xl font-semibold">What we need from the client</h2><p className="mt-1 text-sm text-slate-400">Mark the fixed intake requirements that matter for this project. CWS/client ownership is used only to derive the waiting state.</p><div className="mt-5 space-y-4">{project.requirements.map((requirement) => <RequirementRow key={requirement.id} requirement={requirement} busy={busy} onAction={onAction} />)}</div></section>
   </div></main>
 }
 

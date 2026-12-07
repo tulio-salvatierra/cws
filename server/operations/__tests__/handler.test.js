@@ -127,4 +127,36 @@ describe('Operations endpoint', () => {
     expect(update.eq).toHaveBeenCalledWith('workspace_id', 'workspace-a')
     expect(res.status).toHaveBeenCalledWith(200)
   })
+
+  it('rejects unknown journey steps before touching the database', async () => {
+    const client = { from: vi.fn() }
+    mocks.authenticateOperationsOwner.mockResolvedValue({ client, workspaceId: 'workspace-a', user: { id: 'owner-a' } })
+    const res = response()
+    await handler({ method: 'POST', body: { action: 'update_journey_step', project_id: project.id, step_key: 'made_up', status: 'done' } }, res)
+    expect(res.status).toHaveBeenCalledWith(400)
+    expect(client.from).not.toHaveBeenCalled()
+  })
+
+  it('upserts a journey step only for a project in the owner workspace', async () => {
+    const projectLookup = query({ data: { id: project.id }, error: null })
+    const upsertChain = query({ data: { project_id: project.id, step_key: 'setup_paid', status: 'done' }, error: null })
+    upsertChain.upsert = vi.fn(() => upsertChain)
+    const client = { from: vi.fn().mockReturnValueOnce(projectLookup).mockReturnValueOnce(upsertChain) }
+    mocks.authenticateOperationsOwner.mockResolvedValue({ client, workspaceId: 'workspace-a', user: { id: 'owner-a' } })
+    const res = response()
+    await handler({ method: 'POST', body: { action: 'update_journey_step', project_id: project.id, step_key: 'setup_paid', status: 'done' } }, res)
+    expect(projectLookup.eq).toHaveBeenCalledWith('workspace_id', 'workspace-a')
+    expect(upsertChain.upsert).toHaveBeenCalledWith(expect.objectContaining({ workspace_id: 'workspace-a', project_id: project.id, step_key: 'setup_paid', status: 'done', done_at: expect.any(String) }), { onConflict: 'project_id,step_key' })
+    expect(res.status).toHaveBeenCalledWith(200)
+  })
+
+  it('returns 404 for a journey step on another workspace project', async () => {
+    const projectLookup = query({ data: null, error: null })
+    const client = { from: vi.fn(() => projectLookup) }
+    mocks.authenticateOperationsOwner.mockResolvedValue({ client, workspaceId: 'workspace-a', user: { id: 'owner-a' } })
+    const res = response()
+    await handler({ method: 'POST', body: { action: 'update_journey_step', project_id: project.id, step_key: 'setup_paid', status: 'open' } }, res)
+    expect(res.status).toHaveBeenCalledWith(404)
+    expect(client.from).toHaveBeenCalledTimes(1)
+  })
 })

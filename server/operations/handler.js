@@ -13,6 +13,7 @@ import {
   missingOperationsEnv,
   parseBody,
 } from './shared.js'
+import { JOURNEY_STEP_KEYS, JOURNEY_STEP_STATUSES, buildJourney } from '../../shared/client-journey.js'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
@@ -59,6 +60,7 @@ async function loadOperations(req, res) {
   ])
   const failed = [projects, requirements, clients, financialSummaries, projectCosts, timeEntries, agreements].find((result) => result.error)
   if (failed) return res.status(502).json({ ok: false, error: failed.error.message })
+  const journeySteps = await loadJourneySteps(context)
 
   return res.status(200).json({
     ok: true,
@@ -69,6 +71,8 @@ async function loadOperations(req, res) {
       requirements: requirements.data || [],
       clients: clients.data || [],
       }),
+      journeys: journeysByProject(projects.data || [], journeySteps.rows, context.workspaceId),
+      journey_available: journeySteps.available,
       can_record_time: !membership.error && membership.data?.role === 'owner',
       time_entries: timeEntries.data || [],
       agreements: agreements.data || [],
@@ -88,6 +92,7 @@ async function runOwnerAction(req, res) {
   if (body.action === 'link_project_agreement') return linkProjectAgreement(context,body,res)
   if (body.action === 'create_project_cost') return createProjectCost(context, body, res)
   if (body.action === 'update_project_requirement') return updateProjectRequirement(context, body, res)
+  if (body.action === 'update_journey_step') return updateJourneyStep(context, body, res)
   return res.status(400).json({ ok: false, error: 'Unknown Operations action.' })
 }
 
@@ -188,6 +193,61 @@ async function updateProjectRequirement(context, body, res) {
   if (result.error) return res.status(502).json({ ok: false, error: result.error.message })
   if (!result.data) return res.status(404).json({ ok: false, error: 'Project requirement not found.' })
   return res.status(200).json({ ok: true, requirement: result.data })
+}
+
+// The journey is additive: if its table cannot be read, the rest of Operations
+// still loads and the page says the checklist is unavailable.
+async function loadJourneySteps(context) {
+  try {
+    const result = await context.client.from('project_journey_steps')
+      .select('project_id, workspace_id, step_key, status, done_at, updated_at')
+      .eq('workspace_id', context.workspaceId)
+    if (!result || result.error) return { rows: [], available: false }
+    return { rows: result.data || [], available: true }
+  } catch {
+    return { rows: [], available: false }
+  }
+}
+
+function journeysByProject(projects, rows, workspaceId) {
+  const grouped = new Map()
+  for (const row of rows) {
+    if (row?.workspace_id !== workspaceId) continue
+    const list = grouped.get(row.project_id) || []
+    list.push(row)
+    grouped.set(row.project_id, list)
+  }
+  return Object.fromEntries(projects
+    .filter((project) => project?.workspace_id === workspaceId)
+    .map((project) => [project.id, buildJourney(grouped.get(project.id) || [])]))
+}
+
+async function updateJourneyStep(context, body, res) {
+  const projectId = cleanText(body.project_id, 50)
+  const stepKey = cleanText(body.step_key, 60)
+  const status = cleanText(body.status, 30)
+  if (!UUID.test(projectId) || !JOURNEY_STEP_KEYS.includes(stepKey) || !JOURNEY_STEP_STATUSES.includes(status)) {
+    return res.status(400).json({ ok: false, error: 'Choose a project, a journey step and a valid status.' })
+  }
+  const project = await context.client.from('operations_projects')
+    .select('id')
+    .eq('id', projectId)
+    .eq('workspace_id', context.workspaceId)
+    .maybeSingle()
+  if (project.error) return res.status(502).json({ ok: false, error: project.error.message })
+  if (!project.data) return res.status(404).json({ ok: false, error: 'Operations project not found.' })
+  const result = await context.client.from('project_journey_steps')
+    .upsert({
+      workspace_id: context.workspaceId,
+      project_id: projectId,
+      step_key: stepKey,
+      status,
+      done_at: status === 'done' ? new Date().toISOString() : null,
+    }, { onConflict: 'project_id,step_key' })
+    .select('project_id, step_key, status, done_at, updated_at')
+    .maybeSingle()
+  if (result.error) return res.status(502).json({ ok: false, error: result.error.message })
+  return res.status(200).json({ ok: true, step: result.data })
 }
 
 function queryProjectId(req) {
