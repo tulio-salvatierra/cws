@@ -21,6 +21,33 @@
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/es/seo-local",
+      "destination": "/negocio-listo",
+      "permanent": true
+    },
+    {
+      "source": "/es/perfil-de-google-para-negocios",
+      "destination": "/negocio-listo",
+      "permanent": true
+    },
+    {
+      "source": "/es/revision-gratis-perfil-google",
+      "destination": "/negocio-listo",
+      "permanent": true
+    },
+    {
+      "source": "/es/paginas-web-para-contratistas",
+      "destination": "/negocio-listo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/choose-right-web-design-package",
+      "destination": "/negocio-listo",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/command-queue",

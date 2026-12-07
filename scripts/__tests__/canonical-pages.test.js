@@ -17,6 +17,9 @@ describe('public canonical URLs', () => {
     expect(config.rewrites).toContainEqual({ source: '/review/:path*', destination: 'https://cws-review.vercel.app/:path*' })
     expect(config.rewrites[0]).toEqual({ source: '/api/command-queue', destination: '/api/sales' })
     expect(config.rewrites.at(-1).destination).toBe('/app-shell.html')
+    for (const source of ['/es/seo-local', '/es/perfil-de-google-para-negocios', '/es/revision-gratis-perfil-google', '/es/paginas-web-para-contratistas', '/blog/choose-right-web-design-package']) {
+      expect(config.redirects).toContainEqual({ source, destination: '/negocio-listo', permanent: true })
+    }
     expect(read('public/robots.txt')).toContain('Disallow: /review/')
     expect(read('public/robots.txt')).toContain('Sitemap: https://www.cicerowebstudio.xyz/sitemap.xml')
   })
