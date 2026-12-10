@@ -4,6 +4,7 @@ Open work and the 40 most recent tasks. Older completed rows: `docs/archive/task
 
 | Task ID | Agent | Status | Result | Next |
 | --- | --- | --- | --- | --- |
+| CWS-SEO-METADATA-LENGTH-20261127 | Codex + Claude | Complete — merged (#116, 6ee0261), live verified | 7 long titles and 8 long meta descriptions from the Nov 27 Ahrefs crawl shortened; homepage description reworded at owner request; 1,061 tests, lint, build pass | Owner runs a fresh Ahrefs crawl to confirm both warnings clear |
 | MCP-READ-002 | Claude | Complete — merged (#113, 405bef8), live verified | Six more read-only tools; live check of all 7 in `docs/verification/mcp-read-002-2026-11-27.md` | Owner revokes the pasted token; verify the 10 unverified compliance items; log experiment notes weekly in `docs/learnings.md` |
 | MCP-READ-001 | Claude | Complete — merged (#112, c440237), migration 20261127165717, live verified | Token auth, `/api/mcp` → CEO Today, `get_ceo_today`; live check in `docs/verification/mcp-read-001-2026-11-27.md` | Owner revokes the token pasted into chat and issues a new one |
 | CWS-SEO-REDIRECT-LINKS-20261119 | Claude | Committed on branch `fix/seo-redirect-links-20261119`; merge pending | Landing JSON-LD images and GBP CTA moved from apex to www; 1032 tests pass | Owner merges; then compress blog images and fix missing sd.png |
