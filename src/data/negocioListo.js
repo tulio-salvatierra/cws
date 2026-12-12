@@ -2,6 +2,8 @@
 // Plain ESM with no asset imports so scripts/prerender-negocio-listo.mjs can read it in Node.
 // Source of plan copy: the owner-provided Negocio Listo graphics in public/images/negocio-listo.
 
+import { BUSINESS_POSTAL_ADDRESS } from './business.js'
+
 export const NL_SITE_URL = 'https://www.cicerowebstudio.xyz'
 export const NL_PATHS = { es: '/negocio-listo', en: '/en/negocio-listo' }
 export const NL_WHATSAPP = '17863146121'
@@ -282,7 +284,7 @@ export function negocioListoJsonLd(lang) {
         telephone: `+${NL_WHATSAPP}`,
         image: `${NL_SITE_URL}/images/negocio-listo/og.jpg`,
         priceRange: '$150–$350/mo',
-        address: { '@type': 'PostalAddress', addressLocality: 'Cicero', addressRegion: 'IL', addressCountry: 'US' },
+        address: BUSINESS_POSTAL_ADDRESS,
         areaServed: ['Cicero, IL', 'Berwyn, IL', 'Chicago, IL'].map((name) => ({ '@type': 'City', name })),
         knowsLanguage: ['es', 'en'],
         sameAs: [NL_INSTAGRAM],

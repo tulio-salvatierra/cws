@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { useFadeIn } from "../../Hooks/useFadeIn";
 import MaskedLines from "../MaskedLines/MaskedLines";
+import LazyVideo from "../LazyVideo/LazyVideo";
 
 interface ProjectCardProps {
   title: string;
@@ -18,7 +19,7 @@ export default function ProjectCard({ title, images, alt, description, link }: P
     <div ref={fadeInRef} className="group relative w-full h-auto min-h-full overflow-hidden rounded-lg hover:shadow-2xl transition-all duration-300">
       <div className="absolute inset-0 overflow-hidden">
         {images.endsWith('.mp4') ? (
-          <video
+          <LazyVideo
             ref={imageRef as React.RefObject<HTMLVideoElement>}
             src={images}
             autoPlay

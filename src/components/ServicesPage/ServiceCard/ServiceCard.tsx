@@ -61,8 +61,8 @@ export default function ServiceCard({ service }: ServiceCardProps) {
       {/* Technologies */}
       <div>
         <CustomButton
-          href={`/services/${service.id}`}
-          label="Learn More"
+          to="/contact"
+          label={`Ask about ${service.title}`}
           secondary={true}
         />
       </div>

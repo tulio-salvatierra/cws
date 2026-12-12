@@ -3,6 +3,9 @@
  * Manages meta tags, canonical URLs, and structured data
  */
 
+import { BUSINESS, BUSINESS_POSTAL_ADDRESS } from '../data/business.js';
+import { FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_URL } from '../Constants/Constants';
+
 export const BASE_URL = 'https://www.cicerowebstudio.xyz';
 
 export interface SEOData {
@@ -114,33 +117,34 @@ function updateMetaTag(attribute: 'name' | 'property', value: string, content: s
 export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'ProfessionalService',
     '@id': `${BASE_URL}/#organization`,
-    name: 'Cicero Web Studio',
+    name: BUSINESS.name,
+    legalName: BUSINESS.legalName,
     url: BASE_URL,
     logo: `${BASE_URL}/images/logo.png`,
     image: `${BASE_URL}/images/logo.png`,
-    description: 'I\'m Tulio — ex-logistics pro turned web dev — building modern, fast sites for small businesses in Humboldt Park, Portage Park & greater Chicago. No fluff, just results: more bookings, calls, and sales.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Cicero',
-      addressRegion: 'IL',
-      addressCountry: 'US'
+    description: 'I\'m Tulio. I build fast, carefully made websites for small businesses in Chicago, Cicero and Berwyn, so you get more calls and bookings.',
+    telephone: BUSINESS.telephone,
+    email: 'info@cicerowebstudio.xyz',
+    address: BUSINESS_POSTAL_ADDRESS,
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: BUSINESS.latitude,
+      longitude: BUSINESS.longitude
     },
+    hasMap: BUSINESS.mapUrl,
+    areaServed: ['Chicago', 'Cicero', 'Berwyn', 'Oak Park', 'Elmwood Park'].map((name) => ({ '@type': 'City', name: `${name}, IL` })),
+    knowsLanguage: ['en', 'es'],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+1-786-314-6121',
+      telephone: BUSINESS.telephone,
       contactType: 'Customer Service',
       email: 'info@cicerowebstudio.xyz',
-      areaServed: ['Cicero', 'Chicago', 'Berwyn', 'Oak Park', 'Elmwood Park'],
       availableLanguage: ['English', 'Spanish']
     },
-    sameAs: [
-      'https://www.instagram.com/cicerowebstudio',
-      'https://www.facebook.com/cicerowebstudio',
-      'https://www.youtube.com/cicerowebstudio',
-      'https://www.linkedin.com/company/cicerowebstudio'
-    ],
+    // Same profile URLs as the footer links (src/Constants/Constants.ts).
+    sameAs: [INSTAGRAM_URL, FACEBOOK_URL, YOUTUBE_URL, LINKEDIN_URL, BUSINESS.mapUrl],
     priceRange: '$$',
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',

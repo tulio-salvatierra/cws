@@ -17,6 +17,7 @@ import ChicagoWebDesignPage from "./components/ChicagoWebDesignPage/ChicagoWebDe
 import Blog from "./components/Blog";
 import BlogPost from "./components/BlogPost";
 import Contact from "./components/Contact";
+import NotFound from "./components/NotFound/NotFound";
 import LandingPage from "./components/LandingPage";
 import Gallery from "./components/Gallery";
 import NegocioListo from "./components/NegocioListo";
@@ -119,6 +120,7 @@ function App() {
               <Route path="landing/:id" element={<LandingPageWrapper />} />
               <Route path="negocio-listo" element={<NegocioListo lang="es" />} />
               <Route path="en/negocio-listo" element={<NegocioListo lang="en" />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
             <Route path="/admin/login" element={
               <Suspense fallback={null}>

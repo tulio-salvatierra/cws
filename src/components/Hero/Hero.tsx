@@ -105,8 +105,8 @@ export default function Hero() {
             Presence that <span className="hero-headline__works">WORKS!</span>
           </h1>
           <p className="hero-subcopy">
-            I build websites that engage users, sparks curiosity and keep
-            visitors engaged so your business can grow.
+            I build carefully made websites for Chicago small businesses, so
+            the right customers find you on Google and call.
           </p>
         </div>
 

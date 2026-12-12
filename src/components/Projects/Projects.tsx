@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Projects.css";
+import LazyVideo from "../LazyVideo/LazyVideo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,7 +49,7 @@ function ProjectMedia({ image, alt, title, status }: { image?: string; alt: stri
   }
   if (image.endsWith(".mp4")) {
     return (
-      <video
+      <LazyVideo
         src={image}
         autoPlay
         muted
