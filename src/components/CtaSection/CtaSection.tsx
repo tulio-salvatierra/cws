@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PHONE } from "../../Constants/Constants";
 import CustomButton from "../CustomButton";
 import websiteVideo from "../../assets/video/website.mp4";
+import LazyVideo from "../LazyVideo/LazyVideo";
 import "./CtaSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -65,7 +66,7 @@ export default function CtaSection() {
   return (
     <section ref={sectionRef} id="contact" className="cta-section">
       <div className="cta-section__media" aria-hidden="true">
-        <video
+        <LazyVideo
           className="cta-section__video"
           src={websiteVideo}
           autoPlay

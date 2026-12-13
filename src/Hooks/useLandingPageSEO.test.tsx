@@ -41,7 +41,7 @@ describe('landing service structured data', () => {
     expect(schema).not.toHaveProperty('offers');
   });
 
-  it('preserves the same LocalBusiness script when entering and leaving a landing route', () => {
+  it('preserves the same business (ProfessionalService) script when entering and leaving a landing route', () => {
     render(
       <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
@@ -56,7 +56,7 @@ describe('landing service structured data', () => {
     const organizationSelector = 'script[data-jsonld-id="organization"]';
     const serviceSelector = 'script[data-jsonld-id="landing-service"]';
     const organization = document.querySelector(organizationSelector);
-    expect(JSON.parse(organization!.textContent!)['@type']).toBe('LocalBusiness');
+    expect(JSON.parse(organization!.textContent!)['@type']).toBe('ProfessionalService');
 
     fireEvent.click(screen.getByRole('link', { name: 'Landing' }));
     expect(document.querySelectorAll(organizationSelector)).toHaveLength(1);

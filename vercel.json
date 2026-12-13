@@ -46,6 +46,16 @@
       "source": "/blog/choose-right-web-design-package",
       "destination": "/negocio-listo",
       "permanent": true
+    },
+    {
+      "source": "/es/negocio-listo",
+      "destination": "/negocio-listo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/future-of-web-development-ai-tools",
+      "destination": "/blog",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -17,6 +17,7 @@ import linkedinIcon from "../../assets/images/footer/linkedin.svg";
 import instagramIcon from "../../assets/images/footer/instagram.svg";
 import youtubeIcon from "../../assets/images/footer/youtube.svg";
 import arrowUpIcon from "../../assets/images/footer/arrow-up.svg";
+import { BUSINESS_ADDRESS_LINE } from "../../data/business.js";
 import "./Footer.css";
 
 const FOOTER_SOCIALS = [
@@ -153,7 +154,7 @@ export default function Footer() {
 
         <div className="site-footer__bottom">
           <div className="site-footer__meta">
-            <p>Chicago, IL. 60641</p>
+            <p>{BUSINESS_ADDRESS_LINE}</p>
             <p>{footerDate}</p>
           </div>
 
