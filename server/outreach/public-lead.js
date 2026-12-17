@@ -6,7 +6,7 @@ import { cleanText, createOutreachClient, missingOutreachEnv, parseBody } from '
 // Writes one inbound `leads` row owned by the workspace owner. Validated submissions
 // notify the fixed owner inbox, explicitly authorized by the owner; no visitor email.
 
-export const PUBLIC_LEAD_FORMS = new Set(['popup', 'inline', 'contact'])
+export const PUBLIC_LEAD_FORMS = new Set(['popup', 'inline', 'contact', 'profile-check'])
 export const PUBLIC_LEAD_PLANS = new Set(['basico', 'crecer', 'destacado', 'unsure'])
 export const PUBLIC_LEAD_TYPES = new Set(['construction', 'roofing', 'plumbing', 'electrical', 'hvac', 'landscaping', 'cleaning', 'painting', 'other'])
 const MIN_FILL_MS = 1000 // browser autofill can complete the short popup form in ~1–2 s

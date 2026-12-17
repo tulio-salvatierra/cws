@@ -33,6 +33,11 @@ describe('Negocio Listo public lead capture', () => {
     expect(buildSource(lead)).toBe('negocio-listo|popup|es|plan=crecer|site=no|utm=igbio')
   })
 
+  it('tags leads from the free Google profile check page', () => {
+    const lead = readLead({ ...valid, form: 'profile-check', lang: 'en', plan_interest: '' })
+    expect(buildSource(lead)).toBe('negocio-listo|profile-check|en|type=roofing')
+  })
+
   it('requires a name and a valid phone', async () => {
     const res = response()
     await handler({ method: 'POST', body: { ...valid, phone: '123' } }, res)

@@ -70,5 +70,13 @@
   "/landing/website-refresh-redesign": {
     "title": "Website Redesign in Chicago, IL | Cicero Web Studio",
     "description": "Refresh or redesign your Chicago business website to improve mobile usability, performance, and SEO and make it easier for customers to take action."
+  },
+  "/revision-perfil-google": {
+    "title": "Revisión gratis de tu perfil de Google en Chicago | Cicero Web Studio",
+    "description": "En 10 minutos revisamos tu perfil de Google contigo, en español, y te decimos qué arreglar para que te llamen más. Gratis y sin compromiso."
+  },
+  "/en/google-profile-check": {
+    "title": "Free Google Business Profile Check in Chicago | Cicero Web Studio",
+    "description": "In 10 minutes we go over your Google Business Profile with you and tell you what to fix so more customers call. Free, no commitment."
   }
 }

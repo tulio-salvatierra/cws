@@ -21,6 +21,7 @@ import NotFound from "./components/NotFound/NotFound";
 import LandingPage from "./components/LandingPage";
 import Gallery from "./components/Gallery";
 import NegocioListo from "./components/NegocioListo";
+import ProfileCheck from "./components/ProfileCheck/ProfileCheck";
 import { getLandingPageData } from "./data/landingPagesData";
 
 const IntakePage = lazy(() => import("./pages/intake/IntakePage"));
@@ -120,6 +121,8 @@ function App() {
               <Route path="landing/:id" element={<LandingPageWrapper />} />
               <Route path="negocio-listo" element={<NegocioListo lang="es" />} />
               <Route path="en/negocio-listo" element={<NegocioListo lang="en" />} />
+              <Route path="revision-perfil-google" element={<ProfileCheck lang="es" />} />
+              <Route path="en/google-profile-check" element={<ProfileCheck lang="en" />} />
               <Route path="*" element={<NotFound />} />
             </Route>
             <Route path="/admin/login" element={
