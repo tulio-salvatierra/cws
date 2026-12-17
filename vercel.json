@@ -29,12 +29,12 @@
     },
     {
       "source": "/es/perfil-de-google-para-negocios",
-      "destination": "/negocio-listo",
+      "destination": "/revision-perfil-google",
       "permanent": true
     },
     {
       "source": "/es/revision-gratis-perfil-google",
-      "destination": "/negocio-listo",
+      "destination": "/revision-perfil-google",
       "permanent": true
     },
     {
@@ -90,6 +90,14 @@
     {
       "source": "/en/negocio-listo",
       "destination": "/en/negocio-listo.html"
+    },
+    {
+      "source": "/revision-perfil-google",
+      "destination": "/revision-perfil-google.html"
+    },
+    {
+      "source": "/en/google-profile-check",
+      "destination": "/en/google-profile-check.html"
     },
     {
       "source": "/review/:path*",

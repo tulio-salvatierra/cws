@@ -1,0 +1,11 @@
+/* Free Google profile check page: Negocio Listo styles plus a form card in the hero. */
+.pc-hero { padding-bottom: 5.5rem; }
+.pc-hero.nl-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); }
+.pc-hero__form { max-width: none; }
+.pc-form__title { margin: 0 0 0.5rem; font-size: 1.5rem; font-weight: 700; color: #fff; }
+.pc-form__sub { margin-bottom: 1.25rem; }
+.pc-band__link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 991px) {
+  .pc-hero.nl-hero { grid-template-columns: minmax(0, 1fr); }
+  .pc-hero .pc-hero__form { max-width: 32rem; }
+}
