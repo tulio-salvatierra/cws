@@ -48,15 +48,15 @@ describe('AdminOverview CEO Today', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('pins evidence gaps above actions and keeps them visible after Not now without writes', async () => {
-    globalThis.fetch = vi.fn().mockResolvedValue(response({ ...ceoToday, goal_pace: buildGoalPace({workspaceId:'w',now:new Date('2026-10-21T12:00:00Z')}) }))
+    globalThis.fetch = vi.fn().mockResolvedValue(response({ ...ceoToday, goal_pace: buildGoalPace({workspaceId:'w',available:false,now:new Date('2026-10-21T12:00:00Z')}) }))
     render(<MemoryRouter><AdminOverview /></MemoryRouter>)
     const goal = await screen.findByRole('region', {name:'Negocio Listo goal pace'})
     const actions = screen.getByRole('region', {name:'CEO Today actions'})
     expect(goal.compareDocumentPosition(actions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     fireEvent.click(screen.getAllByRole('button', {name:'Not now'})[0])
     expect(goal).toBeInTheDocument()
-    expect(screen.getByText(/Active: unknown/)).toBeInTheDocument()
-    expect(screen.getByText(/missing records cannot be counted as zero/)).toBeInTheDocument()
+    expect(screen.getByText(/\? \/ 10 active clients/)).toBeInTheDocument()
+    expect(screen.getByText('Agreement or payment records are unavailable.')).toBeInTheDocument()
     expect(globalThis.fetch).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('button', {name:/activate|publish|send/i})).not.toBeInTheDocument()
   })

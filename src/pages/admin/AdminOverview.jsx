@@ -70,7 +70,7 @@ export default function AdminOverview() {
 
       {ceo?.money && <MoneyTiles money={ceo.money} />}
 
-      {ceo?.goal_pace && <GoalPace pace={ceo.goal_pace} canManage={ceo.business_decisions?.can_manage} onReload={async () => setCeo(await loadCeoToday())} />}
+      {ceo?.goal_pace && <GoalPace pace={ceo.goal_pace} onReload={async () => setCeo(await loadCeoToday())} />}
 
       {ceo && <h2 className="mt-9 text-lg font-semibold text-white">Do next</h2>}
       {ceo && <section className="mt-3 space-y-3" aria-label="CEO Today actions">
@@ -87,7 +87,7 @@ export default function AdminOverview() {
         </summary>
       {ceo?.negocio_listo && <LifecycleReviews summary={ceo.negocio_listo} onReload={async () => setCeo(await loadCeoToday())} />}
 
-      {ceo?.deal_fit && <DealFits summary={ceo.deal_fit} canManage={ceo.business_decisions?.can_manage} onReload={async () => setCeo(await loadCeoToday())} />}
+      {ceo?.deal_fit && <DealFits summary={ceo.deal_fit} onReload={async () => setCeo(await loadCeoToday())} />}
 
       <MoveReview review={ceo?.move_review} />
 

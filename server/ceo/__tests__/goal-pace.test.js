@@ -1,85 +1,63 @@
 import { describe, it, expect } from 'vitest'
-import { buildGoalPace, goalSnapshot } from '../goal-pace.js'
+import { buildGoalPace, agreementPayments } from '../goal-pace.js'
 
-const input = { workspaceId: 'workspace-a', now: new Date('2026-10-22T02:00:00Z') }
-describe('goal pace evidence boundaries', () => {
-  it('keeps unknown counts and pace instead of treating empty records as zero', () => {
-    const pace = buildGoalPace(input)
-    expect(pace.business_date).toBe('2026-10-21')
-    expect(pace.goal).toEqual({ target: 10, deadline: '2026-12-31', recorded: null, remaining: null, days_remaining: 71 })
-    expect(pace.checkpoint.days_remaining).toBe(25)
-    expect(pace.recorded_agreements).toBe(0)
-    expect(pace.verdict).toBe('needs_data')
-    expect(pace.related_decisions).toEqual([])
-    expect(pace.money_at_stake).toBeNull()
-  })
-  it('scopes recorded evidence without inferring signatures from launch, payments or provider reference', () => {
-    const agreement = { id:'a',workspace_id:'workspace-a',product_name:'Negocio Listo Básico',created_at:'2026-10-20',launch_date:'2026-10-21',square_subscription_reference:'subscription',status:'active',signed_at:'2026-10-20' }
-    const pace = buildGoalPace({...input,agreements:[agreement,{...agreement,id:'b',workspace_id:'other'},{...agreement,id:'c',product_name:'Other'}]})
-    expect(pace.recorded_agreements).toBe(1)
-    expect(pace.missing_data.some(item=>item.includes('Agreement a'))).toBe(true)
-    expect(pace.goal.recorded).toBeNull()
-    expect(pace.checkpoint.recorded).toBeNull()
-    expect(pace.assumptions).toEqual([])
-  })
-  it('names the client on register rows and missing-evidence messages without changing the snapshot', () => {
-    const agreement = { id:'a',workspace_id:'workspace-a',client_id:'client-a',product_name:'Negocio Listo Básico' }
-    const named = buildGoalPace({...input,agreements:[agreement],clients:[{id:'client-a',name:'Test Bakery'}]})
-    const unnamed = buildGoalPace({...input,agreements:[agreement]})
-    expect(named.register[0].client_name).toBe('Test Bakery')
-    expect(named.missing_data).toContain('Test Bakery (agreement a): owner signature, subscription and goal inclusion evidence is missing.')
-    expect(unnamed.register[0].client_name).toBeNull()
-    expect(unnamed.missing_data).toContain('Agreement a: owner signature, subscription and goal inclusion evidence is missing.')
-    expect(named.register_snapshot).toEqual(unnamed.register_snapshot)
-  })
-  it('reports failed reads as unavailable, never as zero', () => {
-    const pace = buildGoalPace({...input,available:false})
-    expect(pace.recorded_agreements).toBeNull()
-    expect(pace.missing_data).toContain('Agreement or goal evidence records are unavailable.')
-  })
-  it('keeps missing evidence explicit after deadlines and at Chicago midnight', () => {
-    const pace = buildGoalPace({...input,now:new Date('2027-01-01T06:00:00Z')})
-    expect(pace.goal.days_remaining).toBe(-1)
-    expect(pace.verdict).toBe('needs_data')
-    expect(pace.missing_data.length).toBeGreaterThan(0)
-  })
-})
-
-const agreement={id:'a',client_id:'client',workspace_id:'workspace-a',product_name:'Negocio Listo Básico'}
-const proof={revision:1,agreement_id:'a',client_id:'client',workspace_id:'workspace-a',counts_toward_goal:true,signature_status:'signed',signed_on:'2026-10-20',subscription_status:'active',status_on:'2026-10-21',source_note:'Checked signed contract and subscription',created_by:'owner',created_at:'2026-10-21T12:00:00Z'}
-function verified(evidence=[proof],agreements=[agreement]) {
- return {...input,agreements,evidence,completeness:[{id:'check',workspace_id:input.workspaceId,confirmed_on:'2026-10-21',snapshot:goalSnapshot(agreements,evidence),created_at:'2026-10-21T13:00:00Z'}]}
+const W = 'workspace-a'
+const now = new Date('2026-12-17T18:00:00Z')
+const agreement = (id, client, product='Negocio Listo — Básico') => ({ id, client_id:client, workspace_id:W, product_name:product })
+function schedule(agreementId, setupPaidOn, months) {
+  const installments=[], obligations=[], receipts=[]
+  const add = (n, due, amount, paidOn) => {
+    const oid = `${agreementId}-o${n}`
+    installments.push({ id:`${agreementId}-i${n}`, workspace_id:W, agreement_id:agreementId, installment:n, financial_obligation_id:oid })
+    obligations.push({ id:oid, workspace_id:W, due_date:due, amount_cents:amount })
+    if (paidOn) receipts.push({ id:`${oid}-r`, workspace_id:W, financial_obligation_id:oid, amount_cents:amount, received_at:`${paidOn}T12:00:00Z` })
+  }
+  add(0, null, 30000, setupPaidOn)
+  months.forEach(([due, paidOn], i) => add(i + 1, due, 15000, paidOn))
+  return { installments, obligations, receipts }
 }
-describe('verified goal counts',()=>{
- it('uses complete current owner evidence for counts and gaps with sources',()=>{
-  const pace=buildGoalPace(verified())
-  expect(pace).toMatchObject({verified:true,verdict:'do',goal:{recorded:1,remaining:9},checkpoint:{recorded:1,remaining:3}})
-  expect(pace.missing_data).toEqual([])
-  expect(pace.why.map(r=>r.source.table)).toEqual(['negocio_listo_evidence','negocio_listo_completeness'])
- })
- it('permits verified zero only after explicit complete empty register confirmation',()=>{
-  const pace=buildGoalPace(verified([],[]))
-  expect(pace.goal.recorded).toBe(0)
-  expect(pace.checkpoint.recorded).toBe(0)
- })
- it.each(['new evidence','new agreement','tomorrow','wrong workspace','missing signature','unknown status','duplicate core'])('fails closed for %s',scenario=>{
-  const data=verified()
-  if(scenario==='new evidence')data.evidence=[{...proof,revision:2}]
-  if(scenario==='new agreement')data.agreements=[agreement,{...agreement,id:'b'}]
-  if(scenario==='tomorrow')data.now=new Date('2026-10-22T12:00:00Z')
-  if(scenario==='wrong workspace')data.completeness[0].workspace_id='other'
-  if(scenario==='missing signature')data.evidence=[{...proof,signed_on:null}]
-  if(scenario==='unknown status')data.evidence=[{...proof,subscription_status:'unknown'}]
-  if(scenario==='duplicate core')Object.assign(data,verified([proof,{...proof,revision:2,agreement_id:'b'}],[agreement,{...agreement,id:'b'}]))
-  const pace=buildGoalPace(data)
-  expect(pace.verdict).toBe('needs_data');expect(pace.goal.recorded).toBeNull()
- })
- it('counts signed by checkpoint independently of active status and excludes add-ons',()=>{
-  const data=verified([{...proof,subscription_status:'cancelled'},{...proof,revision:2,agreement_id:'b',counts_toward_goal:false}],[agreement,{...agreement,id:'b'}])
-  expect(buildGoalPace(data)).toMatchObject({goal:{recorded:0},checkpoint:{recorded:1}})
- })
- it('does not count signatures after the checkpoint',()=>{
-  const data=verified([{...proof,signed_on:'2026-11-16',status_on:'2026-11-17'}]);data.now=new Date('2026-11-17T12:00:00Z');data.completeness[0].confirmed_on='2026-11-17'
-  expect(buildGoalPace(data)).toMatchObject({goal:{recorded:1},checkpoint:{recorded:0}})
- })
+const merge = (...parts) => ({ installments:parts.flatMap(p=>p.installments), obligations:parts.flatMap(p=>p.obligations), receipts:parts.flatMap(p=>p.receipts) })
+
+describe('goal pace from payments', () => {
+  it('counts signed from setup payments and active from current paid months, once per client', () => {
+    const data = merge(
+      schedule('a1', '2026-10-11', [['2026-11-04','2026-11-02'], ['2026-12-04', null]]),
+      schedule('b1', '2026-10-28', [['2026-11-19','2026-11-19'], ['2026-12-19','2026-11-19']]),
+      schedule('b2', '2026-10-28', [['2026-11-11', null]]),
+      schedule('c1', null, []),
+    )
+    const pace = buildGoalPace({ workspaceId:W, now, agreements:[agreement('a1','up'),agreement('b1','air'),agreement('b2','air'),agreement('c1','new')], clients:[{id:'up',name:'Upholstery'},{id:'air',name:'Air'},{id:'new',name:'New'}], ...data })
+    expect(pace.goal.recorded).toBe(2)
+    expect(pace.goal.remaining).toBe(8)
+    expect(pace.checkpoint.recorded).toBe(2)
+    expect(pace.verified).toBe(true)
+    expect(pace.verdict).toBe('do')
+    expect(pace.missing_data).toContain('New: setup payment not recorded yet, so not counted as signed.')
+    expect(pace.missing_data.some(n => n.startsWith('Upholstery: 1 monthly payment past due (oldest 2026-12-04)'))).toBe(true)
+  })
+  it('drops a client from active once the last paid month is past the grace window', () => {
+    const data = schedule('a1', '2026-10-11', [['2026-11-01','2026-11-01']])
+    const pace = buildGoalPace({ workspaceId:W, now, agreements:[agreement('a1','up')], ...data })
+    expect(pace.goal.recorded).toBe(0)
+    expect(pace.checkpoint.recorded).toBe(1)
+  })
+  it('does not count signatures after the checkpoint or other products and workspaces', () => {
+    const data = merge(schedule('late', '2026-11-20', []), schedule('other', '2026-10-01', []))
+    const pace = buildGoalPace({ workspaceId:W, now, agreements:[agreement('late','x'), agreement('other','y','Website build'), {...agreement('z','z'), workspace_id:'elsewhere'}], ...data })
+    expect(pace.recorded_agreements).toBe(1)
+    expect(pace.checkpoint.recorded).toBe(0)
+  })
+  it('requires the full charge before counting a payment', () => {
+    const data = schedule('a1', '2026-10-11', [])
+    data.receipts[0].amount_cents = 10000
+    expect(agreementPayments({ agreement:agreement('a1','up'), ...data }).signed_on).toBeNull()
+  })
+  it('reports unavailable reads as unknown, never zero', () => {
+    const pace = buildGoalPace({ workspaceId:W, now, available:false })
+    expect(pace).toMatchObject({ verdict:'needs_data', recorded_agreements:null, goal:{ recorded:null }, checkpoint:{ recorded:null } })
+    expect(pace.missing_data).toContain('Agreement or payment records are unavailable.')
+  })
+  it('uses Chicago dates for days remaining', () => {
+    expect(buildGoalPace({ workspaceId:W, now:new Date('2027-01-01T06:00:00Z') }).goal.days_remaining).toBe(-1)
+  })
 })
