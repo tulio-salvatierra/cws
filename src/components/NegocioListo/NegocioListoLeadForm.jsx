@@ -13,6 +13,8 @@ export default function NegocioListoLeadForm({ copy, variant, selectedPlan, onPl
   const message = status === 'invalid' ? t.required : status === 'error' ? t.error : ''
   const idPrefix = `nl-${variant}`
   const isInline = variant === 'inline'
+  // `variant="profile-check"` is the short popup form, shown inline on the profile check page.
+  const isPopup = variant === 'popup'
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -45,7 +47,7 @@ export default function NegocioListoLeadForm({ copy, variant, selectedPlan, onPl
     }
   }
 
-  if (status === 'done' && isInline) {
+  if (status === 'done' && !isPopup) {
     return (
       <div className="nl-form-done" role="status">
         <span className="nl-check nl-check--lg" aria-hidden="true"><CheckIcon /></span>
@@ -127,7 +129,7 @@ export default function NegocioListoLeadForm({ copy, variant, selectedPlan, onPl
       <p className="nl-fine">{t.consent}</p>
       {message && <p className="nl-form__error" role="alert">{message}</p>}
       <button type="submit" className="nl-btn nl-btn--primary nl-btn--block" disabled={status === 'sending'}>
-        {status === 'sending' ? t.sending : variant === 'popup' ? copy.popup.submit : t.submit}
+        {status === 'sending' ? t.sending : isPopup ? copy.popup.submit : t.submit}
       </button>
     </form>
   )

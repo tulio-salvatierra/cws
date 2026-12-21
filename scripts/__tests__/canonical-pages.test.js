@@ -9,16 +9,19 @@ describe('public canonical URLs', () => {
   it('uses final URLs with exact static routes, preserving API/review/SPA rewrites', () => {
     const urls = canonicalPages(read('public/sitemap.xml'))
     const config = JSON.parse(read('vercel.json'))
-    expect(urls).toHaveLength(20)
-    expect(new Set(urls.map(String)).size).toBe(20)
+    expect(urls).toHaveLength(22)
+    expect(new Set(urls.map(String)).size).toBe(22)
     for (const url of urls.filter((url) => url.pathname !== '/')) {
       expect(config.rewrites).toContainEqual({ source: url.pathname, destination: `${url.pathname}.html` })
     }
     expect(config.rewrites).toContainEqual({ source: '/review/:path*', destination: 'https://cws-review.vercel.app/:path*' })
     expect(config.rewrites[0]).toEqual({ source: '/api/command-queue', destination: '/api/sales' })
     expect(config.rewrites.at(-1).destination).toBe('/app-shell.html')
-    for (const source of ['/es/seo-local', '/es/perfil-de-google-para-negocios', '/es/revision-gratis-perfil-google', '/es/paginas-web-para-contratistas', '/blog/choose-right-web-design-package', '/es/negocio-listo']) {
+    for (const source of ['/es/seo-local', '/es/paginas-web-para-contratistas', '/blog/choose-right-web-design-package', '/es/negocio-listo']) {
       expect(config.redirects).toContainEqual({ source, destination: '/negocio-listo', permanent: true })
+    }
+    for (const source of ['/es/perfil-de-google-para-negocios', '/es/revision-gratis-perfil-google']) {
+      expect(config.redirects).toContainEqual({ source, destination: '/revision-perfil-google', permanent: true })
     }
     expect(config.redirects).toContainEqual({ source: '/blog/future-of-web-development-ai-tools', destination: '/blog', permanent: true })
     expect(read('public/robots.txt')).toContain('Disallow: /review/')

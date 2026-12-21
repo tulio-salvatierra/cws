@@ -41,7 +41,7 @@ export async function notifyNegocioListoLead(id, lead, fields) {
       'A Negocio Listo form submission has been saved in CWS Sales.', '',
       `Name: ${lead.name}`, `Phone: ${lead.phone}`,
       `Email: ${lead.email || 'Not provided'}`, `Business: ${lead.company || 'Not provided'}`,
-      `Form: ${fields.form === 'popup' ? 'Popup' : 'Inline'}`,
+      `Form: ${{ popup: 'Popup', 'profile-check': 'Free Google profile check page' }[fields.form] || 'Inline'}`,
       `Language: ${fields.lang === 'en' ? 'English' : 'Spanish'}`,
       `Plan interest: ${plans[fields.plan] || 'Not provided'}`,
       `Business type: ${fields.type || 'Not provided'}`,
