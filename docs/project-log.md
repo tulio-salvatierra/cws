@@ -58,3 +58,7 @@ ECCLECTION-HANDOFF-20261222. Owner asked for a handoff so the client can move fr
 ## 2026-12-23 — CWS site project handed off to CWS Ops
 
 CWS-SITE-HANDOFF-20261223. Owner moved the CWS site project (website, SEO, outreach templates, skills) into the CWS Ops project. The handoff is private and not in this repo. Reviewed the outreach email templates; nothing was published, sent or changed in live settings. Open: owner decisions on the outreach emails; owner confirms whether the Contenido add-on is monthly (as the site says) or one time. Next: publish the templates after owner approval; SEO re-measure in early January, following `docs/marketing/seo-baseline-2026-12.md`.
+
+## 2026-12-23 — Carolina Skin Centre: project handoff written
+
+CSC-HANDOFF-20261223. Owner asked for a handoff of the Carolina Skin Centre project to place in another project. Wrote one self-contained document from the project notes, past chats, the client repo, Vercel, Drive and this log; it is private and not in this repo. Verified the same day: production serves the latest main (csc PR #25) and no client PRs are open. No code, production or client message change. Open: owner adds the handoff to the other project; copy that went live on Nov 28 still needs the client's OK; site booking buttons must switch the same day the client changes booking software. Next: prepare the booking switch, then recheck Search Console indexing.
