@@ -48,3 +48,13 @@ Same day: owner asked to add the client's Facebook page wherever socials are lis
 CSC-RESULTS-OVERVIEW-20261221. Owner asked for a short results overview so the client can see the value of the website and Google profile work. Drafted a one-page Spanish overview (web page + PDF) from the Semrush map reports, Google Business Profile monthly reports and the public listing. Finding: the #2 ranking is on Google Maps, not in regular search results, so the overview says so and names regular results for Hydrafacial as the next area to improve. No prices or upgrade offer in it. Not sent. Files and figures are in the private project folder. Open: owner reviews and sends; owner decides the upgrade offer. Next: Hydrafacial visibility in regular results.
 
 Update 2026-12-22: owner reviewed the draft. Added a plain explanation that the Maps position is strongest near the business and drops with distance, and that competitors' ads can show first. Next goals reordered: wider reach on the map, then Hydrafacial in regular results. Decision (owner): this report uses Cicero Web Studio branding. Still a draft, not sent. Open: owner approves and sends.
+
+Sent 2026-12-22: owner sent the overview to the client. Next: Maps reach across the wider area, then Hydrafacial in regular results. Client follow-up is tracked in the private project notes.
+
+## 2026-12-22 — Ecclection: client handed off to CWS Ops
+
+ECCLECTION-HANDOFF-20261222. Owner asked for a handoff so the client can move from its own Claude project into the CWS Ops project. Wrote one self-contained handoff; it is private and not in this repo. Status: an update round is built on branch `round-1-updates` in `ecclection-s8`, not merged. Open: get a green build on the `v0-ecclection` Vercel project before merging (last one failed loading Google Fonts). Next: finish the round on the same branch, send one preview, merge after client and owner approval.
+
+## 2026-12-23 — CWS site project handed off to CWS Ops
+
+CWS-SITE-HANDOFF-20261223. Owner moved the CWS site project (website, SEO, outreach templates, skills) into the CWS Ops project. The handoff is private and not in this repo. Reviewed the outreach email templates; nothing was published, sent or changed in live settings. Open: owner decisions on the outreach emails; owner confirms whether the Contenido add-on is monthly (as the site says) or one time. Next: publish the templates after owner approval; SEO re-measure in early January, following `docs/marketing/seo-baseline-2026-12.md`.
