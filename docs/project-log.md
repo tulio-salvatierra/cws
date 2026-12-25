@@ -58,3 +58,7 @@ ECCLECTION-HANDOFF-20261222. Owner asked for a handoff so the client can move fr
 ## 2026-12-23 — CWS site project handed off to CWS Ops
 
 CWS-SITE-HANDOFF-20261223. Owner moved the CWS site project (website, SEO, outreach templates, skills) into the CWS Ops project. The handoff is private and not in this repo. Reviewed the outreach email templates; nothing was published, sent or changed in live settings. Open: owner decisions on the outreach emails; owner confirms whether the Contenido add-on is monthly (as the site says) or one time. Next: publish the templates after owner approval; SEO re-measure in early January, following `docs/marketing/seo-baseline-2026-12.md`.
+
+## 2026-12-25 — CWS: 2026 review and 2027 focus plan drafted
+
+CWS-FOCUS-PLAN-20261225. Owner asked for an honest review of the year, outside research and a clearer focus. Wrote a private plan (not in this repo): sell Negocio Listo through in-person conversations and referrals, and send the agreement and setup link the same day as the yes. No prices, code or live settings changed; nothing was sent. Decision: none yet, pending owner review. Open: owner reviews the plan; the first client source ("how did you hear about us?") is missing on most client records. Next: 30-day check on 2027-01-24.
