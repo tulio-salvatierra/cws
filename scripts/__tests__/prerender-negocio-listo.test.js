@@ -36,4 +36,12 @@ describe('Negocio Listo prerender', () => {
     expect(html).toContain('<link rel="canonical" href="https://www.cicerowebstudio.xyz/en/negocio-listo" />')
     expect(html).toMatch(/<div id="root">[\s\S]*Can customers find you[\s\S]*Pick your plan[\s\S]*12-month minimum[\s\S]*<\/div>/)
   })
+
+  it.each(['es', 'en'])('shows WhatsApp, live sites and sourced reviews before the plans (%s)', (lang) => {
+    const body = renderPage(template, lang).split('<div id="root">')[1]
+    const beforePlans = body.slice(0, body.indexOf('id="planes"'))
+    expect(beforePlans).toContain('https://wa.me/17863146121')
+    expect(beforePlans).toContain('https://upholsteryofchicago.com/')
+    expect(beforePlans).toContain('https://maps.google.com/?cid=')
+  })
 })

@@ -87,6 +87,28 @@
   gap: clamp(0.75rem, 2vw, 1.5rem);
 }
 
+.hero-offer {
+  flex-basis: 100%;
+  padding-block: 0.625rem;
+  font-family: "Clash", sans-serif;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: #f5892f;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.hero-offer:hover {
+  color: #f5892f;
+}
+
+.hero-offer:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .hero-cta--desktop {
   display: inline-flex;
 }

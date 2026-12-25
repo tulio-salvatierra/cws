@@ -2,7 +2,7 @@
 // Plain ESM with no asset imports so scripts/prerender-negocio-listo.mjs can read it in Node.
 // Source of plan copy: the owner-provided Negocio Listo graphics in public/images/negocio-listo.
 
-import { BUSINESS_POSTAL_ADDRESS } from './business.js'
+import { BUSINESS, BUSINESS_POSTAL_ADDRESS } from './business.js'
 
 export const NL_SITE_URL = 'https://www.cicerowebstudio.xyz'
 export const NL_PATHS = { es: '/negocio-listo', en: '/en/negocio-listo' }
@@ -10,6 +10,18 @@ export const NL_WHATSAPP = '17863146121'
 export const NL_WHATSAPP_DISPLAY = '(786) 314-6121'
 export const NL_INSTAGRAM = 'https://www.instagram.com/cicerowebstudio/'
 export const NL_CALENDLY = 'https://calendly.com/cicerowebstudio-info/30min'
+
+// Proof shown above the prices. Only work and reviews that are already public.
+// Reviews are quoted from the Google profile linked below; keep them word for word.
+export const NL_REVIEWS_URL = BUSINESS.mapUrl
+export const NL_PROOF_SITES = [
+  { id: 'upholstery', name: 'Upholstery of Chicago', url: 'https://upholsteryofchicago.com/', image: '/images/projects/upholstery-of-chicago.jpg' },
+  { id: 'cleaning', name: 'Clean and Shiny', url: 'https://www.cleanandshinychicago.com/', image: '/images/projects/clean-and-shiny.jpg' },
+]
+export const NL_PROOF_REVIEWS = [
+  { quote: '[Tulio] did an amazing job creating our website!', author: 'Vincent Muyumba', business: 'Upholstery of Chicago', url: 'https://upholsteryofchicago.com/' },
+  { quote: 'I’m so happy with the website Tulio built for my business!', author: 'Carolina Alcala', business: 'Carolina Skin Centre', url: 'https://carolinaskincentre.com' },
+]
 
 export const NL_PLAN_IDS = ['basico', 'crecer', 'destacado']
 
@@ -29,12 +41,24 @@ export const NEGOCIO_LISTO = {
       titleB: 'en Google?',
       sub: 'Sitio web, Google y ahora también ChatGPT. En español y en inglés. Planes mensuales para contratistas, sin pagar $1,000 o más por adelantado.',
       ctaPrimary: 'Quiero mi revisión gratis',
+      ctaWhatsapp: 'Escríbenos por WhatsApp',
       ctaSecondary: 'Ver planes',
       from: 'Desde',
       perMonth: '/mes',
       soundOn: 'Activar sonido',
       soundOff: 'Silenciar',
       videoLabel: 'Video: Tulio explica Negocio Listo',
+    },
+    proof: {
+      titleA: 'Trabajo real.',
+      titleB: 'Míralo tú mismo.',
+      body: 'Estos sitios los hicimos nosotros y están en línea. Ábrelos en tu teléfono.',
+      sites: { upholstery: 'Camas tapizadas a la medida', cleaning: 'Limpieza de casas y negocios' },
+      visit: 'Ver el sitio',
+      stars: '5 de 5 estrellas en Google',
+      reviewNote: 'Reseñas de Google, en su idioma original.',
+      reviewsLink: 'Ver todas en Google',
+      newTab: '(abre en otra pestaña)',
     },
     problem: {
       titleA: '¿No sales en Google Maps?',
@@ -152,12 +176,24 @@ export const NEGOCIO_LISTO = {
       titleB: 'on Google?',
       sub: 'Website, Google, and now ChatGPT. In Spanish and English. Monthly plans for contractors, without paying $1,000 or more upfront.',
       ctaPrimary: 'Get my free check',
+      ctaWhatsapp: 'Message us on WhatsApp',
       ctaSecondary: 'See plans',
       from: 'From',
       perMonth: '/mo',
       soundOn: 'Turn sound on',
       soundOff: 'Mute',
       videoLabel: 'Video: Tulio explains Negocio Listo',
+    },
+    proof: {
+      titleA: 'Real work.',
+      titleB: 'See for yourself.',
+      body: 'We built these sites, and they’re live right now. Open them on your phone.',
+      sites: { upholstery: 'Custom upholstered beds', cleaning: 'Home and business cleaning' },
+      visit: 'Visit the site',
+      stars: '5 out of 5 stars on Google',
+      reviewNote: 'Reviews from Google.',
+      reviewsLink: 'See them all on Google',
+      newTab: '(opens in a new tab)',
     },
     problem: {
       titleA: 'Not on Google Maps?',
