@@ -6,6 +6,9 @@ import { addJsonLd, updateSEO } from '@/lib/seo'
 import {
   NEGOCIO_LISTO,
   NL_PATHS,
+  NL_PROOF_REVIEWS,
+  NL_PROOF_SITES,
+  NL_REVIEWS_URL,
   NL_SITE_URL,
   NL_WHATSAPP,
   NL_WHATSAPP_DISPLAY,
@@ -118,6 +121,43 @@ function HeroVideo({ copy }) {
   )
 }
 
+function Proof({ copy }) {
+  const t = copy.proof
+  const newTab = <span className="nl-sr">{t.newTab}</span>
+  return (
+    <section className="nl-wrap nl-section nl-proof" aria-labelledby="nl-proof-title">
+      <div className="nl-split">
+        <h2 id="nl-proof-title" className="nl-h2">{t.titleA} <span className="nl-accent">{t.titleB}</span></h2>
+        <p className="nl-lead nl-split__aside">{t.body}</p>
+      </div>
+      <ul className="nl-proof__grid" role="list">
+        {NL_PROOF_SITES.map((site) => (
+          <li key={site.id}>
+            <a className="nl-site" href={site.url} target="_blank" rel="noopener noreferrer">
+              <img src={site.image} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+              <span className="nl-site__text">
+                <strong className="nl-card__title">{site.name}</strong>
+                <span className="nl-muted">{t.sites[site.id]}</span>
+                <span className="nl-site__visit">{t.visit} {newTab}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+        {NL_PROOF_REVIEWS.map((review) => (
+          <li key={review.author}>
+            <figure className="nl-card nl-review">
+              <span className="nl-review__stars" role="img" aria-label={t.stars}>★★★★★</span>
+              <blockquote lang="en">“{review.quote}”</blockquote>
+              <figcaption className="nl-muted">{review.author}, <a href={review.url} target="_blank" rel="noopener noreferrer">{review.business} {newTab}</a></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p className="nl-proof__note nl-muted">{t.reviewNote} <a href={NL_REVIEWS_URL} target="_blank" rel="noopener noreferrer">{t.reviewsLink} {newTab}</a></p>
+    </section>
+  )
+}
+
 export default function NegocioListo({ lang = 'es' }) {
   const copy = NEGOCIO_LISTO[lang] || NEGOCIO_LISTO.es
   const other = lang === 'es' ? 'en' : 'es'
@@ -145,12 +185,15 @@ export default function NegocioListo({ lang = 'es' }) {
             <p className="nl-lead">{copy.hero.sub}</p>
             <div className="nl-actions">
               <a className="nl-btn nl-btn--primary" href="#formulario" onClick={(e) => { e.preventDefault(); scrollToId('formulario') }}>{copy.hero.ctaPrimary}</a>
+              <a className="nl-btn nl-btn--secondary" href={whatsappHref} target="_blank" rel="noopener noreferrer">{copy.hero.ctaWhatsapp}</a>
               <a className="nl-btn nl-btn--secondary" href="#planes" onClick={(e) => { e.preventDefault(); scrollToId('planes') }}>{copy.hero.ctaSecondary}</a>
             </div>
             <p className="nl-from"><span className="nl-from__label">{copy.hero.from}</span> <span className="nl-from__price">$150</span><span className="nl-from__per">{copy.hero.perMonth}</span></p>
           </div>
         </div>
       </section>
+
+      <Proof copy={copy} />
 
       <section className="nl-wrap nl-section" aria-labelledby="nl-problem-title">
         <div className="nl-split">

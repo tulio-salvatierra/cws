@@ -7,7 +7,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { NEGOCIO_LISTO, NL_PATHS, NL_SITE_URL, negocioListoJsonLd, negocioListoUrl } from '../src/data/negocioListo.js'
+import { NEGOCIO_LISTO, NL_PATHS, NL_PROOF_REVIEWS, NL_PROOF_SITES, NL_REVIEWS_URL, NL_SITE_URL, NL_WHATSAPP, negocioListoJsonLd, negocioListoUrl } from '../src/data/negocioListo.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -38,7 +38,14 @@ export function renderSnapshot(copy) {
         <p class="nl-eyebrow">${e(copy.hero.eyebrow)}</p>
         <h1 class="nl-h1">${e(copy.hero.titleA)} <span class="nl-accent">${e(copy.hero.titleB)}</span></h1>
         <p class="nl-lead">${e(copy.hero.sub)}</p>
-        <p><a class="nl-btn nl-btn--primary" href="#formulario">${e(copy.hero.ctaPrimary)}</a></p>
+        <p><a class="nl-btn nl-btn--primary" href="#formulario">${e(copy.hero.ctaPrimary)}</a> <a class="nl-btn nl-btn--secondary" href="https://wa.me/${NL_WHATSAPP}">${e(copy.hero.ctaWhatsapp)}</a></p>
+      </section>
+      <section class="nl-wrap nl-section">
+        <h2 class="nl-h2">${e(copy.proof.titleA)} ${e(copy.proof.titleB)}</h2>
+        <p class="nl-lead">${e(copy.proof.body)}</p>
+        <ul>${NL_PROOF_SITES.map((s) => `<li><a href="${e(s.url)}">${e(s.name)}</a>: ${e(copy.proof.sites[s.id])}</li>`).join('')}</ul>
+        ${NL_PROOF_REVIEWS.map((r) => `<blockquote lang="en">“${e(r.quote)}” ${e(r.author)}, ${e(r.business)}</blockquote>`).join('')}
+        <p class="nl-muted">${e(copy.proof.reviewNote)} <a href="${e(NL_REVIEWS_URL)}">${e(copy.proof.reviewsLink)}</a></p>
       </section>
       <section class="nl-wrap nl-section">
         <h2 class="nl-h2">${e(copy.problem.titleA)} ${e(copy.problem.titleB)}</h2>

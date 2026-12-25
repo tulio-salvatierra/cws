@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { PHONE } from "../../Constants/Constants";
 import CustomButton from "../CustomButton";
 import { useLoaderReady } from "../../context/LoaderContext";
@@ -129,6 +130,9 @@ export default function Hero() {
             className="hero-cta"
             label="Work"
           />
+          <Link to="/en/negocio-listo" className="hero-cta hero-offer">
+            Website and Google profile from $150 a month
+          </Link>
         </div>
       </div>
     </section>
