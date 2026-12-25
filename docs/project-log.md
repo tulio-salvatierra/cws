@@ -58,3 +58,5 @@ ECCLECTION-HANDOFF-20261222. Owner asked for a handoff so the client can move fr
 ## 2026-12-23 — CWS site project handed off to CWS Ops
 
 CWS-SITE-HANDOFF-20261223. Owner moved the CWS site project (website, SEO, outreach templates, skills) into the CWS Ops project. The handoff is private and not in this repo. Reviewed the outreach email templates; nothing was published, sent or changed in live settings. Open: owner decisions on the outreach emails; owner confirms whether the Contenido add-on is monthly (as the site says) or one time. Next: publish the templates after owner approval; SEO re-measure in early January, following `docs/marketing/seo-baseline-2026-12.md`.
+
+2026-12-25 · Carolina Skin Centre · Asked: embed Mangomint booking (client sent the install snippet Dec 24). Change: booking buttons go to Mangomint, the booking script is loaded from one config file, desktop pop-up and phone tab tested, built on top of csc PR #26. Scope: booking tool swap, ~45 min, included edit or small $50/hr change (Tulio's call). Open: go-live date from Carolina; switch the GBP booking link the same day; ask whether to keep Mangomint web chat.
